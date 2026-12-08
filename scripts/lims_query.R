@@ -54,10 +54,10 @@ standardize_summary <- function(df) {
     
   } else if (
     any(c("species", "Species") %in% names(df)) &&
-    any(c("id", "ID") %in% names(df))
+    any(c("WGS_ID", "id", "ID") %in% names(df))
   ) {
     
-    id_col <- intersect(c("id", "ID"), names(df))[1]
+    id_col <- intersect(c("WGS_ID", "id", "ID"), names(df))[1]
     species_col <- intersect(c("species", "Species"), names(df))[1]
     
     out <- df %>%
